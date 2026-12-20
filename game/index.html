@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Rescue Run</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1e3a'/%3E%3Cpath d='M4 20 Q12 6 20 12 T30 8' stroke='%233dffb0' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 25 L26 25 L20 21 L12 21 Z' fill='%23e8452c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+  <canvas id="hud"></canvas>
+
+  <div id="title-card" class="card">
+    <div class="eyebrow">FJORD FIELD RESCUE SERVICE &middot; NIGHT SORTIE</div>
+    <h1>Aurora Rescue Run</h1>
+    <p class="pitch">A distress flare is burning up the fjord. Fly the guide rings, spot the
+    survivors, drop supplies, land on the glacier ice to pick them up, then thread the
+    narrows home under the aurora.</p>
+    <div class="controls">
+      <div><span>Arrows / drag mouse</span> pitch &amp; roll</div>
+      <div><span>W / S</span> throttle</div>
+      <div><span>A / D</span> rudder</div>
+      <div><span>Space</span> drop supply crate</div>
+      <div><span>L</span> searchlight</div>
+      <div><span>C</span> chase / cockpit camera</div>
+      <div><span>B</span> brakes</div>
+      <div><span>P</span> pause &nbsp;<span>M</span> mute &nbsp;<span>R</span> restart</div>
+    </div>
+    <button id="start-btn">Start engine &mdash; Enter</button>
+    <p class="fineprint">Watch fuel and airframe. The glacier strip is ice: braking there is
+    half as strong, so come in slow and touch down early.</p>
+  </div>
+
+  <div id="pause-card" class="card hidden">
+    <h2>Paused</h2>
+    <p>The aurora waits. Press <span class="key">P</span> to keep flying.</p>
+  </div>
+
+  <div id="end-card" class="card hidden">
+    <div class="eyebrow" id="end-eyebrow">SORTIE COMPLETE</div>
+    <h2 id="end-title">Everyone home</h2>
+    <p id="end-detail"></p>
+    <div id="end-stats"></div>
+    <button id="again-btn">Fly again &mdash; R</button>
+  </div>
+
+  <div id="vignette"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
