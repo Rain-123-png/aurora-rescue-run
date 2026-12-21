@@ -249,9 +249,9 @@ function buildGroundMesh() {
   geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position;
   const colors = new Float32Array(pos.count * 3);
-  const cSnow = new THREE.Color(0xdfeaf6), cSnowShadow = new THREE.Color(0xafc6e4);
-  const cRock = new THREE.Color(0x68707e), cPine = new THREE.Color(0x27523f);
-  const cShore = new THREE.Color(0xd9ecf8), cBed = new THREE.Color(0x1c4666);
+  const cSnow = new THREE.Color(0xbdd2ec), cSnowShadow = new THREE.Color(0x7e9cc4);
+  const cRock = new THREE.Color(0x4a5262), cPine = new THREE.Color(0x1d4232);
+  const cShore = new THREE.Color(0xa9c8e2), cBed = new THREE.Color(0x14334e);
   const tmp = new THREE.Color();
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i);

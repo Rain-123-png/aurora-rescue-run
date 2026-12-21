@@ -25,13 +25,13 @@ const DOME_FRAG = `
   uniform vec3 uMoonDir;
   void main() {
     float h = clamp(vDir.y, -0.08, 1.0);
-    vec3 horizon = vec3(0.17, 0.29, 0.45);
-    vec3 mid     = vec3(0.065, 0.14, 0.28);
-    vec3 zenith  = vec3(0.02, 0.045, 0.12);
+    vec3 horizon = vec3(0.09, 0.18, 0.33);
+    vec3 mid     = vec3(0.035, 0.085, 0.20);
+    vec3 zenith  = vec3(0.010, 0.028, 0.085);
     vec3 col = mix(horizon, mid, smoothstep(0.0, 0.28, h));
     col = mix(col, zenith, smoothstep(0.25, 0.85, h));
     // A breath of green near the horizon where the aurora lives.
-    col += vec3(0.02, 0.10, 0.05) * pow(1.0 - abs(h - 0.16), 6.0);
+    col += vec3(0.03, 0.16, 0.07) * pow(1.0 - abs(h - 0.16), 6.0);
     // Moon halo.
     float m = max(dot(normalize(vDir), uMoonDir), 0.0);
     col += vec3(0.55, 0.62, 0.75) * (pow(m, 220.0) * 0.9 + pow(m, 18.0) * 0.16);
@@ -61,15 +61,15 @@ const AURORA_FRAG = `
   uniform float uStrength;
   void main() {
     // Curtain rays: fine vertical striations drifting slowly.
-    float rays = 0.72 + 0.28 * sin(vUv.x * 260.0 + sin(vUv.x * 40.0 + uTime * 0.3) * 3.0);
-    float body = smoothstep(0.0, 0.16, vUv.y) * pow(1.0 - vUv.y, 1.65);
-    float lowerEdge = exp(-abs(vUv.y - 0.06) * 14.0) * 0.9;
-    vec3 green = vec3(0.10, 1.0, 0.48);
-    vec3 teal  = vec3(0.05, 0.75, 0.72);
-    vec3 violet = vec3(0.48, 0.22, 0.95);
+    float rays = 0.60 + 0.40 * sin(vUv.x * 260.0 + sin(vUv.x * 40.0 + uTime * 0.3) * 3.0);
+    float body = smoothstep(0.0, 0.13, vUv.y) * pow(1.0 - vUv.y, 1.35);
+    float lowerEdge = exp(-abs(vUv.y - 0.05) * 11.0) * 1.15;
+    vec3 green = vec3(0.04, 1.0, 0.40);
+    vec3 teal  = vec3(0.02, 0.82, 0.78);
+    vec3 violet = vec3(0.55, 0.20, 1.0);
     vec3 col = mix(green, teal, smoothstep(0.05, 0.5, vUv.y));
-    col = mix(col, violet, smoothstep(0.45, 1.0, vUv.y));
-    float a = (body * 0.62 + lowerEdge * 0.7) * rays * uStrength;
+    col = mix(col, violet, smoothstep(0.42, 1.0, vUv.y));
+    float a = (body * 1.05 + lowerEdge * 1.05) * rays * uStrength;
     gl_FragColor = vec4(col * a, a);
   }
 `;
@@ -145,7 +145,7 @@ function buildClouds(rand) {
 
 export function buildSky(scene) {
   const rand = mulberry32(777);
-  scene.fog = new THREE.Fog(0x122a44, 850, 4300);
+  scene.fog = new THREE.Fog(0x0b1e33, 700, 3800);
 
   const dome = new THREE.Mesh(
     new THREE.SphereGeometry(3000, 32, 18),
@@ -164,9 +164,9 @@ export function buildSky(scene) {
   // outbound leg, over the village, and on the way home.
   const curtains = [];
   const placements = [
-    { pos: [-450, 780, -1250], rotY: 0.35, w: 3200, h: 660, phase: 0.0, s: 1.5 },
-    { pos: [850, 820, -950], rotY: -0.7, w: 2800, h: 620, phase: 2.4, s: 1.25 },
-    { pos: [-1150, 800, 450], rotY: 1.25, w: 2700, h: 640, phase: 4.6, s: 1.05 },
+    { pos: [-450, 700, -1250], rotY: 0.35, w: 3400, h: 920, phase: 0.0, s: 2.0 },
+    { pos: [850, 710, -950], rotY: -0.7, w: 3000, h: 900, phase: 2.4, s: 1.85 },
+    { pos: [-1150, 700, 450], rotY: 1.25, w: 2900, h: 900, phase: 4.6, s: 1.6 },
   ];
   for (const p of placements) {
     const curtain = buildAuroraCurtain(p.w, p.h, p.phase, p.s);
@@ -200,7 +200,7 @@ export function buildSky(scene) {
 
   // Lighting rig. Moonlight is the key light; its shadow camera rides with
   // the plane so shadows stay crisp wherever the sortie goes.
-  const moonlight = new THREE.DirectionalLight(0xcfe0ff, 2.35);
+  const moonlight = new THREE.DirectionalLight(0xcfe0ff, 2.65);
   moonlight.castShadow = true;
   moonlight.shadow.mapSize.set(2048, 2048);
   moonlight.shadow.camera.left = -280;
@@ -212,9 +212,9 @@ export function buildSky(scene) {
   moonlight.shadow.bias = -0.0006;
   scene.add(moonlight, moonlight.target);
 
-  const hemi = new THREE.HemisphereLight(0xaacdf2, 0x46597a, 1.28);
+  const hemi = new THREE.HemisphereLight(0x8fb8e8, 0x2c3c55, 0.74);
   scene.add(hemi);
-  const auroraGlow = new THREE.DirectionalLight(0x3fe8a0, 0.55);
+  const auroraGlow = new THREE.DirectionalLight(0x3fe8a0, 0.9);
   auroraGlow.position.set(-300, 900, -800);
   scene.add(auroraGlow);
   const villageBounce = new THREE.DirectionalLight(0xffb98a, 0.55);

@@ -39,27 +39,27 @@ const STAGES = [
 function buildRing(pos, normal) {
   const group = new THREE.Group();
   const torus = new THREE.Mesh(
-    new THREE.TorusGeometry(RING_RADIUS, 0.95, 12, 44),
-    new THREE.MeshBasicMaterial({ color: 0x2ad4ff }),
+    new THREE.TorusGeometry(RING_RADIUS, 1.45, 12, 44),
+    new THREE.MeshBasicMaterial({ color: 0x38e2ff }),
   );
   group.add(torus);
   const inner = new THREE.Mesh(
-    new THREE.TorusGeometry(RING_RADIUS - 2.2, 0.32, 8, 44),
-    new THREE.MeshBasicMaterial({ color: 0xbdf3ff, transparent: true, opacity: 0.75 }),
+    new THREE.TorusGeometry(RING_RADIUS - 2.4, 0.5, 8, 44),
+    new THREE.MeshBasicMaterial({ color: 0xd8f8ff, transparent: true, opacity: 0.9 }),
   );
   group.add(inner);
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({
     map: makeGlowTexture('rgba(120,230,255,1)'), color: 0x54d8ff,
-    transparent: true, opacity: 0.32, depthWrite: false,
+    transparent: true, opacity: 0.52, depthWrite: false,
     blending: THREE.AdditiveBlending,
   }));
-  glow.scale.setScalar(RING_RADIUS * 2.15);
+  glow.scale.setScalar(RING_RADIUS * 2.7);
   group.add(glow);
   // A faint pillar of light so the next objective reads across the fjord.
   const pillar = new THREE.Mesh(
     new THREE.CylinderGeometry(1.6, 3.2, 190, 10, 1, true),
     new THREE.MeshBasicMaterial({
-      color: 0x54d8ff, transparent: true, opacity: 0.1,
+      color: 0x54d8ff, transparent: true, opacity: 0.17,
       blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
     }),
   );

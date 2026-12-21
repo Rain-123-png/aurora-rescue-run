@@ -30,7 +30,7 @@ const renderer = new THREE.WebGLRenderer({ canvas: sceneCanvas, antialias: true 
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.24;
+renderer.toneMappingExposure = 1.14;
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 7000);
@@ -214,9 +214,10 @@ const poseName = new URLSearchParams(location.search).get('pose');
 const POSES = {
   cover: {
     stage: 1, ring: 0, score: 320, elapsed: 96,
-    pos: [168, 150, -102], heading: 0.74, pitch: 0.03, bank: 0.42,
+    pos: [262, 104, -158], heading: 0.58, pitch: 0.03, bank: 0.42,
     speed: 48, throttle: 0.82, vy: 2.4, fuel: 88, airframe: 100,
-    camera: 'chase', dist: 25, height: 2.0, side: -11, lookSide: -8, searchlight: false,
+    camera: 'chase', dist: 21, height: 0.2, side: -9, lookSide: -3,
+    lookUp: 6.5, searchlight: false,
   },
   cockpit: {
     stage: 6, ring: 0, score: 2140, elapsed: 588,
@@ -299,7 +300,7 @@ function updateCamera(dt, t) {
   }
   camTarget.copy(planePos).addScaledVector(dir, 15)
     .addScaledVector(right, pose?.lookSide ?? 0)
-    .add(new THREE.Vector3(0, 1.6, 0));
+    .add(new THREE.Vector3(0, 1.6 + (pose?.lookUp ?? 0), 0));
   camera.lookAt(camTarget);
 }
 
