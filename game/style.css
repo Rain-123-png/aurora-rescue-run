@@ -1,0 +1,126 @@
+/* Aurora Rescue Run — page shell, cards and overlays. The 3D scene and the
+   instrument HUD are canvases stacked under these DOM cards. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #050d1d;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color: #eaf3ff;
+}
+
+#app { position: fixed; inset: 0; }
+
+#scene, #hud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#hud { pointer-events: none; }
+
+#vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 62%, rgba(2, 6, 16, 0.42) 100%);
+}
+
+.card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, calc(100vw - 48px));
+  padding: 28px 34px 24px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(8, 24, 48, 0.92), rgba(5, 14, 30, 0.94));
+  border: 1px solid rgba(96, 220, 180, 0.35);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(160, 255, 220, 0.14);
+  text-align: center;
+  backdrop-filter: blur(3px);
+}
+
+.card.hidden { display: none; }
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  color: #5fe8b4;
+  font-weight: 700;
+}
+
+.card h1 {
+  margin: 8px 0 10px;
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: #f4fbff;
+  text-shadow: 0 0 26px rgba(64, 255, 176, 0.35);
+}
+
+.card h2 { margin: 6px 0 10px; font-size: 32px; color: #f4fbff; }
+
+.pitch { margin: 0 0 18px; font-size: 15px; line-height: 1.55; color: #c3d9f2; }
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 22px;
+  margin: 0 auto 20px;
+  max-width: 460px;
+  text-align: left;
+  font-size: 13.5px;
+  color: #a9c4e2;
+}
+
+.controls span, .key {
+  display: inline-block;
+  min-width: 34px;
+  margin-right: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgba(38, 74, 120, 0.85);
+  border: 1px solid rgba(140, 200, 255, 0.35);
+  color: #eaf6ff;
+  font-weight: 700;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  padding: 13px 30px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #06281a;
+  background: linear-gradient(180deg, #7dffc8, #2fe89b);
+  box-shadow: 0 8px 26px rgba(47, 232, 155, 0.35);
+}
+
+button:hover { filter: brightness(1.07); }
+button:active { transform: translateY(1px); }
+
+.fineprint { margin: 16px 0 0; font-size: 12.5px; line-height: 1.5; color: #7e9cc0; }
+
+#end-stats {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  margin: 16px 0 20px;
+  font-size: 14px;
+  color: #a9c4e2;
+}
+
+#end-stats b { display: block; font-size: 26px; color: #f4fbff; }
+
+#end-detail { font-size: 15px; line-height: 1.55; color: #c3d9f2; }
